@@ -1,21 +1,23 @@
 from core.languages import Language
 
+
 class AppState:
-	def __init__(self, page):
-		self.page = page
-		saved = page.client_storage.get("lang") or "ar"
-		self.loc = Language(saved)
+    """Holds the current language. Persistence goes through ft.SharedPreferences (async)."""
 
-	def set_lang(self, lang: str):
-		self.loc.set_lang(lang)
-		try:
-			self.page.client_storage.set("lang", lang)
-		except Exception:
-			pass
+    def __init__(self, prefs, saved_lang: str = "ar"):
+        self.prefs = prefs
+        self.loc = Language(saved_lang or "ar")
 
-	def toggle_lang(self):
-		self.loc.toggle()
-		try:
-			self.page.client_storage.set("lang", self.loc.lang)
-		except Exception:
-			pass
+    async def set_lang(self, lang: str):
+        self.loc.set_lang(lang)
+        try:
+            await self.prefs.set("lang", self.loc.lang)
+        except Exception:
+            pass
+
+    async def toggle_lang(self):
+        self.loc.toggle()
+        try:
+            await self.prefs.set("lang", self.loc.lang)
+        except Exception:
+            pass

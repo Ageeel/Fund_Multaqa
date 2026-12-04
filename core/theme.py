@@ -49,7 +49,6 @@ def base_theme() -> ft.Theme:
         color_scheme=ft.ColorScheme(
             primary=PRIMARY,
             secondary=GOLD,
-            background=BG,
             surface=SURFACE,
             error=DANGER,
         ),
